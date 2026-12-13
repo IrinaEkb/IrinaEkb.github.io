@@ -2,19 +2,24 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
 
   <title>Irina Fendley — Portfolio</title>
 
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap"
     rel="stylesheet"
-  />
+  >
 
   <style>
 
-    /* COLORS AND SETTINGS */
+    /* GENERAL SETTINGS */
 
     :root {
       --bg: #6297d9;
@@ -22,20 +27,13 @@
       --surface2: #f4f7fb;
       --border: rgba(255,255,255,.45);
 
-      --accent: #ffffff;
-      --accent2: #eaf2ff;
-
       --text: #ffffff;
       --dark-text: #1f2937;
-      --muted: #e9f2ff;
       --dark-muted: #667085;
 
       --radius: 14px;
       --nav-h: 64px;
     }
-
-
-    /* RESET */
 
     *,
     *::before,
@@ -171,6 +169,7 @@
       font-family: 'Space Grotesk', sans-serif;
 
       font-size: clamp(1.5rem, 3vw, 2rem);
+
       font-weight: 700;
 
       line-height: 1.2;
@@ -205,6 +204,28 @@
       gap: 12px;
 
       flex-wrap: wrap;
+    }
+
+
+    /* PROFILE PHOTO */
+
+    .hero-photo {
+      position: relative;
+    }
+
+    .hero-photo img {
+      width: 100%;
+
+      aspect-ratio: 1 / 1;
+
+      object-fit: cover;
+      object-position: center top;
+
+      border-radius: 50%;
+
+      border: 4px solid rgba(255,255,255,.8);
+
+      display: block;
     }
 
 
@@ -264,32 +285,14 @@
     }
 
 
-    /* PROFILE PHOTO */
-
-    .hero-photo {
-      position: relative;
-    }
-
-    .hero-photo img {
-      width: 100%;
-
-      aspect-ratio: 1 / 1;
-
-      object-fit: cover;
-      object-position: center top;
-
-      border-radius: 50%;
-
-      border: 4px solid rgba(255,255,255,.8);
-
-      display: block;
-    }
-
-
     /* PROJECT SECTIONS */
 
     .projects-section {
       margin-bottom: 60px;
+    }
+
+    .projects-section:last-child {
+      margin-bottom: 0;
     }
 
     .project-view-title {
@@ -314,108 +317,14 @@
     }
 
 
-    /* ORDER FULFILLMENT PROJECT */
-
-    .order-project {
-      background: #ffffff;
-
-      border: 1px solid rgba(255,255,255,.9);
-
-      border-radius: var(--radius);
-
-      overflow: hidden;
-
-      margin-bottom: 50px;
-
-      transition:
-        transform .2s,
-        box-shadow .2s;
-    }
-
-    .order-project:hover {
-      transform: translateY(-3px);
-
-      box-shadow: 0 10px 30px rgba(31,41,55,.16);
-    }
-
-    .order-preview {
-      display: block;
-
-      width: 100%;
-
-      background: #ffffff;
-
-      cursor: zoom-in;
-
-      text-decoration: none;
-    }
-
-    .order-preview img {
-      width: 100%;
-
-      height: auto;
-
-      display: block;
-    }
-
-    .order-project-info {
-      padding: 26px 30px 30px;
-
-      border-top: 1px solid #edf0f4;
-    }
-
-    .order-project-info h3 {
-      font-family: 'Space Grotesk', sans-serif;
-
-      font-size: 1.3rem;
-      font-weight: 700;
-
-      color: var(--dark-text);
-
-      margin-bottom: 12px;
-    }
-
-    .order-project-info p {
-      color: var(--dark-muted);
-
-      font-size: .93rem;
-
-      line-height: 1.75;
-
-      margin-bottom: 18px;
-    }
-
-    .order-project-info .stack-list {
-      margin-bottom: 22px;
-    }
-
-    .order-project-info .btn-outline {
-      color: #4e7fbb;
-
-      border: 1px solid #d4dfed;
-
-      background: #ffffff;
-    }
-
-    .order-project-info .btn-outline:hover {
-      color: #3f6fa9;
-
-      border-color: #4e7fbb;
-
-      background: #f5f8fc;
-    }
-
-
-    /* BUSINESS PROJECTS */
+    /* BUSINESS VIEW */
 
     .business-projects {
       display: grid;
 
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
 
       gap: 18px;
-
-      margin-bottom: 60px;
     }
 
     .business-project {
@@ -459,7 +368,6 @@
 
     .business-project-preview iframe {
       width: 100%;
-
       height: 100%;
 
       border: none;
@@ -477,10 +385,12 @@
       z-index: 2;
 
       text-decoration: none;
+
+      cursor: pointer;
     }
 
 
-    /* BUSINESS PROJECT INFORMATION */
+    /* BUSINESS CARD INFORMATION */
 
     .business-project-info {
       padding: 18px 20px 20px;
@@ -527,7 +437,7 @@
     }
 
 
-    /* TECHNICAL PROJECTS */
+    /* TECHNICAL VIEW */
 
     .technical-projects {
       display: flex;
@@ -570,6 +480,8 @@
       justify-content: center;
 
       min-height: 200px;
+
+      overflow: hidden;
     }
 
     .project-img img {
@@ -580,6 +492,22 @@
       object-fit: contain;
 
       display: block;
+    }
+
+    .order-flow-img {
+      background: #ffffff;
+
+      cursor: zoom-in;
+
+      border-right: 1px solid #edf0f4;
+    }
+
+    .order-flow-img img {
+      transition: transform .25s ease;
+    }
+
+    .order-flow-img:hover img {
+      transform: scale(1.03);
     }
 
     .project-info {
@@ -641,7 +569,7 @@
     }
 
 
-    /* PROJECT BUTTONS */
+    /* TECHNICAL PROJECT LINKS */
 
     .project-links {
       display: flex;
@@ -730,18 +658,6 @@
         margin: 0 auto;
       }
 
-      .order-project-info {
-        padding: 22px;
-      }
-
-      .order-project-info h3 {
-        font-size: 1.15rem;
-      }
-
-      .order-project-info p {
-        font-size: .9rem;
-      }
-
       .business-projects {
         grid-template-columns: 1fr;
 
@@ -774,11 +690,18 @@
         height: auto;
       }
 
+      .order-flow-img {
+        border-right: none;
+
+        border-bottom: 1px solid #edf0f4;
+      }
+
       .project-info {
         padding: 24px;
       }
 
     }
+
 
     @media (max-width: 480px) {
 
@@ -800,14 +723,6 @@
         font-size: .82rem;
       }
 
-      .order-project-info {
-        padding: 18px;
-      }
-
-      .order-project-info .project-links .btn {
-        width: 100%;
-      }
-
     }
 
   </style>
@@ -825,6 +740,7 @@
     style="display:none"
     aria-hidden="true"
   >
+
     <symbol id="github-icon" viewBox="0 0 24 24">
 
       <path
@@ -833,6 +749,7 @@
       />
 
     </symbol>
+
   </svg>
 
 
@@ -865,6 +782,7 @@
 
     <div id="hero">
 
+
       <div class="hero-text">
 
         <h1>
@@ -880,6 +798,7 @@
           MS Computer Information Systems ·
           Data Analytics
         </p>
+
 
         <div class="hero-buttons">
 
@@ -921,6 +840,7 @@
 
       </div>
 
+
     </div>
 
   </section>
@@ -938,98 +858,6 @@
     </h2>
 
 
-    <!-- ORDER FULFILLMENT DATABASE -->
-
-    <article class="order-project">
-
-      <a
-        class="order-preview"
-        href="images/order-fulfillment.png"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Open the order fulfillment database diagram"
-      >
-
-        <img
-          src="images/order-fulfillment.png"
-          alt="Boston University graduate project showing how a PostgreSQL database tracks inventory reservations, partial shipments, delivery events, invoicing and outstanding customer orders."
-          width="2400"
-          height="1576"
-        >
-
-      </a>
-
-
-      <div class="order-project-info">
-
-        <h3>
-          Order Fulfillment Database &amp; Delivery Analytics
-        </h3>
-
-        <p>
-          As part of my graduate studies at Boston University,
-          I designed and implemented a PostgreSQL database to
-          manage customer orders, inventory reservations,
-          partial shipments, delivery tracking and invoicing
-          across multiple warehouses.
-        </p>
-
-        <p>
-          The project includes conceptual and physical ER diagrams,
-          23 related tables, database normalization, stored procedures,
-          triggers and transaction controls. I also developed SQL
-          reports and a Tableau dashboard to monitor outstanding
-          orders, identify fulfillment issues and evaluate warehouse
-          delivery performance.
-        </p>
-
-
-        <div class="stack-list">
-
-          <span class="stack-tag">PostgreSQL</span>
-          <span class="stack-tag">SQL</span>
-          <span class="stack-tag">PL/pgSQL</span>
-          <span class="stack-tag">Database Design</span>
-          <span class="stack-tag">ER Modeling</span>
-          <span class="stack-tag">Tableau</span>
-          <span class="stack-tag">Python</span>
-
-        </div>
-
-
-        <div class="project-links">
-
-          <a
-            class="btn btn-primary"
-            href="https://github.com/IrinaEkb/order-fulfillment"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-
-            <svg width="16" height="16" aria-hidden="true">
-              <use href="#github-icon"></use>
-            </svg>
-
-            View on GitHub
-
-          </a>
-
-          <a
-            class="btn btn-outline"
-            href="images/order-fulfillment.png"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            View Operational Flow
-          </a>
-
-        </div>
-
-      </div>
-
-    </article>
-
-
     <!-- BUSINESS VIEW -->
 
     <div class="projects-section">
@@ -1040,6 +868,47 @@
 
 
       <div class="business-projects">
+
+
+        <!-- ORDER FULFILLMENT AND DELIVERY -->
+
+        <div class="business-project">
+
+          <div class="business-project-preview">
+
+            <iframe
+              src="reports/order-fulfillment.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH"
+              title="Order Fulfillment and Delivery Analytics preview"
+            ></iframe>
+
+            <a
+              href="reports/order-fulfillment.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open Order Fulfillment and Delivery Analytics PDF"
+            ></a>
+
+          </div>
+
+
+          <div class="business-project-info">
+
+            <h4>
+              Order Fulfillment &amp; Delivery
+            </h4>
+
+            <a
+              class="btn btn-outline"
+              href="reports/order-fulfillment.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View PDF
+            </a>
+
+          </div>
+
+        </div>
 
 
         <!-- CREDIT RISK ANALYSIS -->
@@ -1062,6 +931,7 @@
             ></a>
 
           </div>
+
 
           <div class="business-project-info">
 
@@ -1104,6 +974,7 @@
 
           </div>
 
+
           <div class="business-project-info">
 
             <h4>
@@ -1144,6 +1015,7 @@
             ></a>
 
           </div>
+
 
           <div class="business-project-info">
 
@@ -1186,6 +1058,7 @@
 
           </div>
 
+
           <div class="business-project-info">
 
             <h4>
@@ -1204,6 +1077,7 @@
           </div>
 
         </div>
+
 
       </div>
 
@@ -1227,9 +1101,88 @@
       <div class="technical-projects">
 
 
+        <!-- ORDER FULFILLMENT DATABASE -->
+
+        <article class="project-card">
+
+
+          <a
+            class="project-img order-flow-img"
+            href="images/order-fulfillment.png"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open the order fulfillment operational flow diagram"
+          >
+
+            <img
+              src="images/order-fulfillment.png"
+              alt="Order fulfillment database workflow showing inventory reservations, full and partial shipments, delivery tracking, invoicing and outstanding orders."
+              loading="lazy"
+            >
+
+          </a>
+
+
+          <div class="project-info">
+
+            <h3>
+              Order Fulfillment Database
+            </h3>
+
+            <p>
+              Designed and implemented a PostgreSQL database
+              with 23 related tables as part of my graduate
+              studies at Boston University. The database
+              supports customer orders, inventory reservations,
+              partial shipments, delivery tracking and invoicing
+              across multiple warehouses. Developed conceptual
+              and physical ER diagrams, stored procedures,
+              triggers and transaction controls to maintain
+              data integrity and track outstanding orders.
+            </p>
+
+
+            <div class="stack-list">
+
+              <span class="stack-tag">PostgreSQL</span>
+              <span class="stack-tag">SQL</span>
+              <span class="stack-tag">PL/pgSQL</span>
+              <span class="stack-tag">ER Modeling</span>
+              <span class="stack-tag">Database Design</span>
+              <span class="stack-tag">Tableau</span>
+              <span class="stack-tag">Python</span>
+
+            </div>
+
+
+            <div class="project-links">
+
+              <a
+                class="btn btn-primary"
+                href="https://github.com/IrinaEkb/order-fulfillment"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+
+                <svg width="14" height="14" aria-hidden="true">
+                  <use href="#github-icon"></use>
+                </svg>
+
+                View on GitHub
+
+              </a>
+
+            </div>
+
+          </div>
+
+        </article>
+
+
         <!-- FINANCIAL DATA ETL PIPELINE -->
 
-        <div class="project-card">
+        <article class="project-card">
+
 
           <div class="project-img">
 
@@ -1259,6 +1212,7 @@
               data validation and unit testing.
             </p>
 
+
             <div class="stack-list">
 
               <span class="stack-tag">Python</span>
@@ -1271,6 +1225,7 @@
               <span class="stack-tag">Git</span>
 
             </div>
+
 
             <div class="project-links">
 
@@ -1293,12 +1248,13 @@
 
           </div>
 
-        </div>
+        </article>
 
 
         <!-- SQL EXCEL TABLEAU -->
 
-        <div class="project-card">
+        <article class="project-card">
+
 
           <div class="project-img">
 
@@ -1322,10 +1278,11 @@
               data analytics projects that solve real-world
               business problems using SQL, Excel, and Tableau.
               The projects cover data cleaning, exploratory
-              data analysis, KPI development, dashboard
-              creation, and business insight generation
-              across a variety of business domains and datasets.
+              data analysis, KPI development, dashboard creation,
+              and business insight generation across a variety
+              of business domains and datasets.
             </p>
+
 
             <div class="stack-list">
 
@@ -1334,6 +1291,7 @@
               <span class="stack-tag">Tableau</span>
 
             </div>
+
 
             <div class="project-links">
 
@@ -1356,12 +1314,13 @@
 
           </div>
 
-        </div>
+        </article>
 
 
         <!-- LOAN DEFAULT PROJECT -->
 
-        <div class="project-card">
+        <article class="project-card">
+
 
           <div class="project-img">
 
@@ -1389,6 +1348,7 @@
               on portfolio risk, expected losses, and profitability.
             </p>
 
+
             <div class="stack-list">
 
               <span class="stack-tag">Python</span>
@@ -1398,6 +1358,7 @@
               <span class="stack-tag">Jupyter Notebook</span>
 
             </div>
+
 
             <div class="project-links">
 
@@ -1420,12 +1381,13 @@
 
           </div>
 
-        </div>
+        </article>
 
 
         <!-- OPENMRS HEALTHCARE PLATFORM -->
 
-        <div class="project-card">
+        <article class="project-card">
+
 
           <div class="project-img">
 
@@ -1454,6 +1416,7 @@
               to validate code quality.
             </p>
 
+
             <div class="stack-list">
 
               <span class="stack-tag">Java</span>
@@ -1467,6 +1430,7 @@
               <span class="stack-tag">Azure DevOps</span>
 
             </div>
+
 
             <div class="project-links">
 
@@ -1489,7 +1453,8 @@
 
           </div>
 
-        </div>
+        </article>
+
 
       </div>
 
@@ -1506,8 +1471,11 @@
   <footer>
 
     <p>
+
       Designed &amp; built by
+
       <strong>Irina Fendley</strong>
+
       ·
 
       <a
@@ -1522,7 +1490,7 @@
 
   </footer>
 
+
 </body>
 
 </html>
-
